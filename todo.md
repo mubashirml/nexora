@@ -11,3 +11,4 @@
 - [x] Apply premium gradient background styling (deep violet to vibrant teal), typography, and polished UI
 - [x] Build premium landing page with feature highlights and authentication
 - [ ] Verify functionality and write unit tests with Vitest
+- [x] Fix 404 error on root route /?from_webdev=1 — ensure landing page loads correctly

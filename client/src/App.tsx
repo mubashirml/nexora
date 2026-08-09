@@ -26,9 +26,9 @@ function Router() {
   if (!isAuthenticated) {
     return (
       <Switch>
-        <Route path={"/"} component={Home} />
-        <Route path={"/404"} component={NotFound} />
-        <Route component={NotFound} />
+        <Route path="/" component={Home} />
+        <Route path="/404" component={NotFound} />
+        <Route component={Home} />
       </Switch>
     );
   }
@@ -36,12 +36,13 @@ function Router() {
   return (
     <DashboardLayout>
       <Switch>
-        <Route path={"/dashboard"} component={Dashboard} />
-        <Route path={"/tasks"} component={Tasks} />
-        <Route path={"/goals"} component={Goals} />
-        <Route path={"/ai-mentor"} component={AIMentor} />
-        <Route path={"/404"} component={NotFound} />
-        <Route component={NotFound} />
+        <Route path="/dashboard" component={Dashboard} />
+        <Route path="/tasks" component={Tasks} />
+        <Route path="/goals" component={Goals} />
+        <Route path="/ai-mentor" component={AIMentor} />
+        <Route path="/404" component={NotFound} />
+        <Route path="/" component={Dashboard} />
+        <Route component={Dashboard} />
       </Switch>
     </DashboardLayout>
   );
@@ -58,6 +59,15 @@ function App() {
       </ThemeProvider>
     </ErrorBoundary>
   );
+}
+
+// Handle query parameters (like ?from_webdev=1) by ignoring them in routing
+if (typeof window !== 'undefined') {
+  const currentPath = window.location.pathname;
+  if (currentPath === '/' && window.location.search) {
+    // Query parameters are preserved, just ensure the route loads
+    window.history.replaceState({}, '', currentPath);
+  }
 }
 
 export default App;

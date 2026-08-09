@@ -172,8 +172,11 @@ function DashboardLayoutContent({
               </button>
               {!isCollapsed ? (
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-semibold tracking-tight truncate">
-                    Navigation
+                  <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-violet-600 to-teal-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-xs font-bold">N</span>
+                  </div>
+                  <span className="font-semibold tracking-tight truncate text-sm">
+                    NEXORA
                   </span>
                 </div>
               ) : null}

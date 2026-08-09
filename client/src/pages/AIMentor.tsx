@@ -49,10 +49,10 @@ export default function AIMentor() {
 
       <Card className="bg-slate-800 border-slate-700 flex-1 flex flex-col">
         <CardHeader>
-          <CardTitle className="text-white flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-gradient-to-r from-violet-500 to-teal-500 animate-pulse"></div>
-            Gemini AI Assistant
-          </CardTitle>
+        <CardTitle className="text-white flex items-center gap-2">
+          <div className="w-3 h-3 rounded-full bg-gradient-to-r from-violet-500 to-teal-500 animate-pulse"></div>
+          NEXORA AI Mentor (Powered by Gemini)
+        </CardTitle>
         </CardHeader>
         <CardContent className="flex-1 flex flex-col">
           <div className="flex-1 overflow-y-auto space-y-4 mb-4 pr-2">

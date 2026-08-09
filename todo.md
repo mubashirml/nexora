@@ -12,3 +12,4 @@
 - [x] Build premium landing page with feature highlights and authentication
 - [ ] Verify functionality and write unit tests with Vitest
 - [x] Fix 404 error on root route /?from_webdev=1 — ensure landing page loads correctly
+- [x] Update application branding from ZaRion to NEXORA throughout UI (landing page, dashboard, navigation, titles)

@@ -17,8 +17,8 @@ export default function Dashboard() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <h1 className="text-4xl font-bold text-white">Welcome to ZaRion</h1>
-        <p className="text-slate-400">Your personal growth operating system</p>
+        <h1 className="text-4xl font-bold text-white">Welcome to NEXORA</h1>
+        <p className="text-slate-400">Your personal growth operating system — Built by ZaRion</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

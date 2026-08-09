@@ -24,7 +24,7 @@ export default function Home() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-teal-500 flex items-center justify-center">
               <Zap className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-white">ZaRion</span>
+            <span className="text-xl font-bold text-white">NEXORA</span>
           </div>
           {!isAuthenticated && (
             <Button
@@ -42,10 +42,10 @@ export default function Home() {
         <div className="max-w-4xl w-full space-y-12">
           <div className="space-y-6 text-center">
             <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight">
-              Your Personal Growth
+              Master Your Growth
               <br />
               <span className="bg-gradient-to-r from-violet-400 via-teal-400 to-violet-400 bg-clip-text text-transparent">
-                Operating System
+                with NEXORA
               </span>
             </h1>
             <p className="text-xl text-slate-300 max-w-2xl mx-auto">
@@ -118,7 +118,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="border-t border-slate-800 bg-slate-900/50 py-8 px-4">
         <div className="max-w-7xl mx-auto text-center text-slate-400 text-sm">
-          <p>ZaRion © 2026 — Your Personal Growth Operating System</p>
+          <p>NEXORA © 2026 — Built by ZaRion | Your Personal Growth Operating System</p>
         </div>
       </footer>
     </div>

@@ -141,7 +141,7 @@ export const appRouter = router({
           )
           .join("; ");
 
-        const systemPrompt = `You are ZaRion's AI Mentor, a personal growth advisor. You help users optimize their productivity, achieve their goals, and maintain focus. Provide actionable, personalized advice based on their tasks and goals. Be encouraging, strategic, and concise. Format your responses with clear structure and use markdown for emphasis.`;
+        const systemPrompt = `You are NEXORA's AI Mentor, a personal growth advisor built by ZaRion. You help users optimize their productivity, achieve their goals, and maintain focus. Provide actionable, personalized advice based on their tasks and goals. Be encouraging, strategic, and concise. Format your responses with clear structure and use markdown for emphasis.`;
         const contextStr = `User's Active Tasks: ${tasksSummary || "None"}. User's Active Goals: ${goalsSummary || "None"}.`;
         const userPrompt = `${contextStr}\n\nUser's question: ${input.message}`;
 

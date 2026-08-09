@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, tasks, goals, chatMessages, InsertTask, InsertGoal } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,63 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+export async function getTasksByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(tasks).where(eq(tasks.userId, userId)).orderBy(tasks.dueDate);
+}
+
+export async function getGoalsByUserId(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(goals).where(eq(goals.userId, userId)).orderBy(goals.targetDate);
+}
+
+export async function getChatMessagesByUserId(userId: number, limit = 50) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(chatMessages).where(eq(chatMessages.userId, userId)).orderBy(chatMessages.createdAt).limit(limit);
+}
+
+export async function createTask(userId: number, data: Omit<InsertTask, 'userId'>) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  const result = await db.insert(tasks).values({ ...data, userId });
+  return result;
+}
+
+export async function updateTask(taskId: number, userId: number, data: Partial<Omit<InsertTask, 'userId' | 'id'>>) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  return db.update(tasks).set(data).where(and(eq(tasks.id, taskId), eq(tasks.userId, userId)));
+}
+
+export async function deleteTask(taskId: number, userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  return db.delete(tasks).where(and(eq(tasks.id, taskId), eq(tasks.userId, userId)));
+}
+
+export async function createGoal(userId: number, data: Omit<InsertGoal, 'userId'>) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  return db.insert(goals).values({ ...data, userId });
+}
+
+export async function updateGoal(goalId: number, userId: number, data: Partial<Omit<InsertGoal, 'userId' | 'id'>>) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  return db.update(goals).set(data).where(and(eq(goals.id, goalId), eq(goals.userId, userId)));
+}
+
+export async function deleteGoal(goalId: number, userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  return db.delete(goals).where(and(eq(goals.id, goalId), eq(goals.userId, userId)));
+}
+
+export async function addChatMessage(userId: number, role: string, content: string) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  return db.insert(chatMessages).values({ userId, role, content });
+}

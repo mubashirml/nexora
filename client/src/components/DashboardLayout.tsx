@@ -27,9 +27,13 @@ import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
+import { CheckSquare, Target, Brain } from 'lucide-react';
+
 const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+  { icon: LayoutDashboard, label: "Overview", path: "/dashboard" },
+  { icon: CheckSquare, label: "Tasks", path: "/tasks" },
+  { icon: Target, label: "Goals", path: "/goals" },
+  { icon: Brain, label: "AI Mentor", path: "/ai-mentor" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";
